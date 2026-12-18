@@ -1,6 +1,6 @@
 # Hide Window from Alt-Tab
 
-GNOME Shell 50 extension that hides individual windows from Alt-Tab.
+GNOME Shell 50 extension that hides individual windows from Alt-Tab and from app activation (Super+number, dash icon).
 
 Toggle with the eye button on a window in the overview, or **Hide from Alt-Tab** in the window menu (Alt+Space).
 

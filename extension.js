@@ -3,9 +3,11 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Graphene from 'gi://Graphene';
 import Meta from 'gi://Meta';
+import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as AltTab from 'resource:///org/gnome/shell/ui/altTab.js';
 import {SwitcherPopup} from 'resource:///org/gnome/shell/ui/switcherPopup.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -38,6 +40,22 @@ export default class HideFromAltTab extends Extension {
                 if (type === Meta.TabList.DOCKS)
                     return windows;
                 return windows.filter(w => !isHidden(w));
+            });
+
+        // Activating an app (Super+number, clicking its dash icon) focuses its
+        // most recent window. Skip hidden windows; if the app has no others,
+        // open a new window rather than land on a hidden one.
+        this._injections.overrideMethod(Shell.App.prototype, 'activate',
+            original => function () {
+                const windows = this.get_windows().filter(w => !w.skip_taskbar);
+                if (!windows.some(isHidden))
+                    return original.call(this);
+
+                const target = windows.find(w => !isHidden(w));
+                if (target)
+                    Main.activateWindow(target);
+                else
+                    this.open_new_window(-1);
             });
 
         // Alt-` (switch between windows of one app) uses the app's own list.

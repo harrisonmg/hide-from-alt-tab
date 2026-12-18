@@ -1,6 +1,6 @@
 {
   "uuid": "hide-from-alt-tab@harrison.local",
   "name": "Hide Window from Alt-Tab",
-  "description": "Exclude individual windows from Alt-Tab. Toggle with the eye button on a window in the overview, or from the window menu (Alt+Space).",
+  "description": "Exclude individual windows from Alt-Tab and from app shortcuts like Super+number. Toggle with the eye button on a window in the overview, or from the window menu (Alt+Space).",
   "shell-version": ["50"]
 }
